@@ -1,0 +1,128 @@
+\documentclass[a4paper, 12pt]{article}
+
+% ── Lingua e codifica ──
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+
+% ── Matematica ──
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+
+% ── Grafica e figure ──
+\usepackage{graphicx}
+\graphicspath{{figure/}}
+\usepackage{float}
+\usepackage{subcaption}
+
+% ── Tabelle ──
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Codice sorgente ──
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0.0, 0.5, 0.0}
+\definecolor{codegray}{rgb}{0.5, 0.5, 0.5}
+\definecolor{codepurple}{rgb}{0.58, 0.0, 0.82}
+\definecolor{backcolour}{rgb}{0.97, 0.97, 0.97}
+
+\lstdefinestyle{python}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codepurple}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{red!60!black},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numbers=left,
+    numbersep=8pt,
+    tabsize=4,
+    language=Python,
+    frame=single,
+    rulecolor=\color{codegray!30},
+    captionpos=b,
+}
+\lstset{style=python}
+
+% ── Layout ──
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ── Hyperlink ──
+\usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!40!black, urlcolor=blue!70!black]{hyperref}
+
+% ── Bibliografia ──
+\usepackage[numbers, sort&compress]{natbib}
+
+% ── Ambienti teorema ──
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lemma}[teorema]{Lemma}
+\newtheorem{proposizione}[teorema]{Proposizione}
+\newtheorem{corollario}[teorema]{Corollario}
+
+\theoremstyle{definition}
+\newtheorem{definizione}[teorema]{Definizione}
+\newtheorem{esempio}[teorema]{Esempio}
+
+\theoremstyle{remark}
+\newtheorem{osservazione}[teorema]{Osservazione}
+
+% ── Comandi personalizzati ──
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\bigO}{\mathcal{O}}
+
+% ══════════════════════════════════════════
+\title{%
+    \textbf{Metodi di Integrazione Numerica} \\[0.5em]
+    \large Dal Teorema Fondamentale del Calcolo \\
+    al Metodo Monte Carlo
+}
+\author{
+    Andrea \\[0.3em]
+    \small Corso di Laurea in Filosofia e Intelligenza Artificiale \\
+    \small Sapienza Università di Roma \\[0.3em]
+    \small Istituzioni di Matematica II
+}
+\date{Anno Accademico 2024--2025}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+
+% ── Capitoli ──
+\input{capitoli/01_introduzione}
+\newpage
+\input{capitoli/02_fondamenti}
+\newpage
+\input{capitoli/03_quadratura_1d}
+\newpage
+\input{capitoli/04_piu_dimensioni}
+\newpage
+\input{capitoli/05_montecarlo}
+\newpage
+\input{capitoli/06_implementazione}
+\newpage
+\input{capitoli/07_connessioni_ia}
+\newpage
+\input{capitoli/08_conclusioni}
+
+% ── Bibliografia ──
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{bibliografia}
+
+\end{document}
