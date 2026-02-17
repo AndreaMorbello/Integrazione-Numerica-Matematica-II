@@ -4,6 +4,138 @@
 \section{Introduzione}
 \label{sec:introduzione}
 
-% TODO: Il problema del calcolo degli integrali
-% TODO: Calcolo simbolico vs numerico (mezza pagina)
-% TODO: Struttura e obiettivi della tesina
+\subsection{Il problema del calcolo degli integrali}
+\label{subsec:problema_integrali}
+
+Il calcolo integrale costituisce uno degli strumenti fondamentali
+della matematica applicata. Dalla fisica alla statistica,
+dall'ingegneria all'intelligenza artificiale, la necessità di
+calcolare integrali emerge in contesti estremamente diversi:
+dal lavoro compiuto da una forza variabile lungo una traiettoria,
+alla probabilità che una variabile aleatoria cada in un intervallo,
+fino al calcolo del valore atteso di una funzione di costo
+in un problema di ottimizzazione stocastica.
+
+In molti casi il problema assume la forma
+\begin{equation}
+I = \int_a^b f(x)\,dx,
+\end{equation}
+oppure, in dimensione maggiore,
+\begin{equation}
+I = \int_D f(\mathbf{x})\, d\mathbf{x},
+\qquad D \subseteq \mathbb{R}^d.
+\end{equation}
+
+Se la funzione $f$ è continua, il Teorema Fondamentale del Calcolo (esposto con più precisione nella \cref{subsec:tfc})
+garantisce l'esistenza dell'integrale e fornisce una strategia
+formale per il suo calcolo: se $F$ è una primitiva di $f$,
+allora $I = F(b) - F(a)$.
+Tuttavia, questo criterio è realmente utilizzabile soltanto
+quando la primitiva può essere espressa in forma chiusa,
+ovvero come funzione elementare o combinazione di queste.
+
+%----------------------------------- CAP 1.1 -----------------------------------------------
+\subsection{Limiti dell'integrazione simbolica}
+\label{subsec:limiti_simbolico}
+
+Non tutte le funzioni ammettono una primitiva esprimibile
+mediante combinazioni finite di funzioni elementari.
+Esempi classici sono gli integrali
+\[
+\int e^{x^2}\,dx, \qquad
+\int \frac{\sin x}{x}\,dx,
+\]
+per i quali il teorema di Liouville dimostra rigorosamente 
+l'impossibilità di esprimere la primitiva mediante funzioni 
+elementari~\cite{delellis2008liouville}.
+
+Esistono inoltre integrali che emergono nel calcolo
+delle lunghezze d'arco e in problemi di meccanica celeste
+(come gli integrali ellittici), che richiedono l'introduzione
+di nuove classi di funzioni trascendenti.
+
+In tali casi l'integrale definito
+\[
+\int_a^b f(x)\,dx
+\]
+esiste ed è ben definito dal punto di vista analitico,
+ma non può essere ricondotto a una formula elementare.
+Si introducono allora nuove funzioni speciali
+(ad esempio la funzione errore o l'integrale seno),
+il cui valore numerico deve comunque essere calcolato
+tramite procedure approssimative.
+
+Il limite dell'integrazione simbolica non consiste dunque
+nell'inesistenza dell'integrale, bensì nell'impossibilità
+di rappresentarne il valore mediante una formula chiusa
+operativamente utilizzabile.
+
+
+%-------------------------------CAP 1.2.------------------------------------------------------------
+
+\subsection{Calcolo simbolico e calcolo numerico}
+\label{subsec:simbolico_vs_numerico}
+
+\`E utile distinguere chiaramente due approcci al calcolo degli integrali,
+che corrispondono a due filosofie computazionali diverse.
+
+Il \emph{calcolo simbolico} manipola espressioni matematiche in forma esatta.
+Sistemi di algebra computazionale come Mathematica, Maple o la libreria Python
+\texttt{SymPy} tentano di trovare una primitiva applicando regole di
+integrazione (sostituzione, parti, frazioni parziali, ecc.). Quando ci
+riescono, il risultato \`e esatto;
+
+Il \emph{calcolo numerico}, al contrario, rinuncia all'esattezza in cambio
+dell'universalit\`a. Dato un integrale qualsiasi (su una funzione ragionevolmente
+regolare), un metodo numerico produce un'approssimazione $\hat{I} \approx I$
+il cui errore $|I - \hat{I}|$ pu\`o essere stimato e ridotto aumentando lo
+sforzo computazionale. Librerie come \texttt{NumPy} e \texttt{SciPy} in Python
+implementano algoritmi di quadratura numerica altamente ottimizzati.
+
+La distinzione non \`e una questione di superiorit\`a di un approccio sull'altro,
+ma di complementarit\`a. In questa tesina ci concentreremo interamente
+sull'approccio numerico, partendo dalle sue radici teoriche (le somme di
+Riemann) fino ad arrivare a metodi probabilistici come quello di Monte Carlo.
+
+%-------------------------------------CAP 1.3.----------------------------------------------------
+
+\subsection{Struttura della tesina}
+\label{subsec:struttura}
+
+La tesina segue un percorso che va dal fondamento teorico alla pratica
+computazionale, organizzato come segue.
+
+Nel \cref{sec:fondamenti} richiamiamo i risultati di analisi che stanno alla
+base dell'integrazione numerica: il Teorema Fondamentale del Calcolo, la
+definizione rigorosa di integrale tramite somme di Riemann, e l'estensione al
+caso multidimensionale con il teorema di Fubini.
+
+Nel \cref{sec:quadratura1d} presentiamo i metodi classici di quadratura in una
+dimensione: la regola dei rettangoli (punto medio), la regola dei trapezi e la
+regola di Simpson. Per ciascun metodo deriviamo la formula, analizziamo
+l'ordine di convergenza dell'errore e discutiamo la quadratura adattiva come
+strategia per concentrare lo sforzo computazionale dove serve.
+
+Il \cref{sec:piu_dimensioni} affronta il passaggio alla dimensione multipla.
+Vedremo come il prodotto tensoriale permetta di estendere i metodi~1D al
+caso~2D e~3D, ma anche come il costo computazionale cresca esponenzialmente
+con la dimensione --- il fenomeno noto come \emph{maledizione della
+dimensionalit\`a}.
+
+Questa crisi motiva il \cref{sec:montecarlo}, dedicato al metodo Monte Carlo:
+un approccio radicalmente diverso, basato sul campionamento casuale, il cui
+costo \emph{non} dipende dalla dimensione del dominio. Presenteremo la versione
+base e la tecnica del campionamento stratificato per ridurre la varianza.
+
+Il \cref{sec:implementazione} documenta l'implementazione in Python di tutti
+i metodi discussi e presenta i risultati dei confronti sperimentali: grafici
+di convergenza, analisi degli errori e il crossover dimensionale tra quadratura
+deterministica e Monte Carlo.
+
+Nel \cref{sec:connessioni_ia} esploriamo brevemente le connessioni tra integrazione
+numerica e intelligenza artificiale, mostrando come il calcolo di integrali
+compaia nell'inferenza bayesiana, nell'apprendimento per rinforzo e nei modelli
+generativi.
+
+Infine, il \cref{sec:conclusioni} riassume i risultati e propone possibili
+sviluppi futuri.

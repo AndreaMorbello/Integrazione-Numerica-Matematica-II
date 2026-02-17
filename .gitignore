@@ -9,6 +9,7 @@ env/
 *.aux
 *.bbl
 *.blg
+*.bcf
 *.log
 *.out
 *.toc
@@ -20,6 +21,7 @@ env/
 *.nav
 *.snm
 *.vrb
+*.run.xml
 main.pdf
 
 # OS

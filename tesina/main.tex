@@ -1,9 +1,10 @@
-\documentclass[a4paper, 12pt]{article}
+\documentclass[a4paper, 11pt]{article}
 
 % ── Lingua e codifica ──
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[italian]{babel}
+\usepackage{csquotes}
 
 % ── Matematica ──
 \usepackage{amsmath, amssymb, amsthm}
@@ -51,13 +52,17 @@
 \usepackage{setspace}
 \onehalfspacing
 
-% ── Hyperlink ──
-\usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!40!black, urlcolor=blue!70!black]{hyperref}
+% ── Hyperlink e riferimenti ──
+\usepackage[colorlinks=true, linkcolor=blue!60!black,
+            citecolor=green!40!black, urlcolor=blue!70!black]{hyperref}
+\usepackage[italian]{cleveref}
 
 % ── Bibliografia ──
-\usepackage[numbers, sort&compress]{natbib}
+\usepackage[backend=biber, style=numeric, sorting=nyt]{biblatex}
+\addbibresource{bibliografia.bib}
 
 % ── Ambienti teorema ──
+% Teoremi e definizioni condividono il contatore, numerato per sezione
 \theoremstyle{plain}
 \newtheorem{teorema}{Teorema}[section]
 \newtheorem{lemma}[teorema]{Lemma}
@@ -74,10 +79,11 @@
 % ── Comandi personalizzati ──
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\Prob}{\mathbb{P}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\abs}[1]{\left| #1 \right|}
-\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
 \newcommand{\bigO}{\mathcal{O}}
 
 % ══════════════════════════════════════════
@@ -87,12 +93,12 @@
     al Metodo Monte Carlo
 }
 \author{
-    Andrea \\[0.3em]
+    Andrea Erminio Mario Morbello, Matricola: 2140378\\[0.3em]
     \small Corso di Laurea in Filosofia e Intelligenza Artificiale \\
-    \small Sapienza Università di Roma \\[0.3em]
+    \small Sapienza Universit\`a di Roma \\[0.3em]
     \small Istituzioni di Matematica II
 }
-\date{Anno Accademico 2024--2025}
+\date{Anno Accademico 2025--2026}
 
 \begin{document}
 
@@ -119,10 +125,11 @@
 \input{capitoli/07_connessioni_ia}
 \newpage
 \input{capitoli/08_conclusioni}
+\newpage
+\input{capitoli/09_appendice}	
 
 % ── Bibliografia ──
 \newpage
-\bibliographystyle{plainnat}
-\bibliography{bibliografia}
+\printbibliography[title={Bibliografia}]
 
 \end{document}
